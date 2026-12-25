@@ -1,0 +1,1146 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-25T14:17:43.000Z",
+  "__export_source": "xsi-hq/paid-apify-insomnia",
+  "resources": [
+    {
+      "_id": "wrk_xsiaipaidapifyinsomnia",
+      "_type": "workspace",
+      "parentId": null,
+      "modified": 0,
+      "created": 0,
+      "name": "XSI-Ai paid Apify Actors",
+      "description": "Importable Insomnia collection (export format 4) for the 22 public paid XSI-Ai Apify Actors. In Insomnia choose Import, then URL, and paste https://xsi-hq.github.io/paid-apify-insomnia/xsi-ai-paid-apify.insomnia.json (or import the downloaded file). The base environment defines APIFY_TOKEN with the placeholder YOUR_APIFY_TOKEN: replace it with your own Apify API token. Each request POSTs to https://api.apify.com/v2/acts/xsi~<slug>/run-sync-get-dataset-items?maxTotalChargeUsd=1&timeout=300 with the Actor public example input as body. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. Public site: https://xsi-ai.com",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_xsiaipaidapifybase",
+      "_type": "environment",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "name": "Base Environment",
+      "data": {
+        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "APIFY_TOKEN"
+        ]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1
+    },
+    {
+      "_id": "jar_xsiaipaidapify",
+      "_type": "cookie_jar",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "name": "Default Jar",
+      "cookies": []
+    },
+    {
+      "_id": "req_xsi_pdf_to_markdown",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~pdf-to-markdown/run-sync-get-dataset-items",
+      "name": "pdf-to-markdown: Run PDF to Markdown for AI & RAG: Tables, OCR, Chunks",
+      "description": "Runs the paid Apify Actor xsi/pdf-to-markdown (https://apify.com/xsi/pdf-to-markdown) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"urls\": [\n    \"https://arxiv.org/pdf/1706.03762\"\n  ],\n  \"ocr\": \"auto\"\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 1,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_sitemap_url_extractor",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~sitemap-url-extractor/run-sync-get-dataset-items",
+      "name": "sitemap-url-extractor: Run Sitemap URL Extractor: All URLs, Lastmod & Status",
+      "description": "Runs the paid Apify Actor xsi/sitemap-url-extractor (https://apify.com/xsi/sitemap-url-extractor) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"urls\": [\n    \"docs.apify.com\"\n  ],\n  \"maxUrlsPerSite\": 5000\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 2,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_ats_jobs_api",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~ats-jobs-api/run-sync-get-dataset-items",
+      "name": "ats-jobs-api: Run Career Site Jobs API: Company Job Postings Feed",
+      "description": "Runs the paid Apify Actor xsi/ats-jobs-api (https://apify.com/xsi/ats-jobs-api) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"companies\": [\n    \"greenhouse:anthropic\"\n  ],\n  \"keywords\": [\n    \"engineer\"\n  ],\n  \"maxJobsPerCompany\": 10\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 3,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_tech_stack_detector",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~tech-stack-detector/run-sync-get-dataset-items",
+      "name": "tech-stack-detector: Run Tech Stack Detector: BuiltWith & Wappalyzer Alternative",
+      "description": "Runs the paid Apify Actor xsi/tech-stack-detector (https://apify.com/xsi/tech-stack-detector) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"urls\": [\n    \"wordpress.org\"\n  ],\n  \"checkDns\": true,\n  \"minConfidence\": 50\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 4,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_domain_rdap_checker",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~domain-rdap-checker/run-sync-get-dataset-items",
+      "name": "domain-rdap-checker: Run Domain Availability Checker: RDAP Lookup & Expiry",
+      "description": "Runs the paid Apify Actor xsi/domain-rdap-checker (https://apify.com/xsi/domain-rdap-checker) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"domains\": [\n    \"example.com\"\n  ],\n  \"checkDns\": true\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 5,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_website_brand_kit",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~website-brand-kit/run-sync-get-dataset-items",
+      "name": "website-brand-kit: Run Website Brand Kit: Logo, Colors, Fonts & Socials",
+      "description": "Runs the paid Apify Actor xsi/website-brand-kit (https://apify.com/xsi/website-brand-kit) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"urls\": [\n    \"stripe.com\"\n  ]\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 6,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_saas_pricing_page_extractor",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~saas-pricing-page-extractor/run-sync-get-dataset-items",
+      "name": "saas-pricing-page-extractor: Run SaaS Pricing Page Extractor: Plans, Prices & Limits to JSON",
+      "description": "Runs the paid Apify Actor xsi/saas-pricing-page-extractor (https://apify.com/xsi/saas-pricing-page-extractor) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"urls\": [\n    \"https://www.getharvest.com/pricing\"\n  ],\n  \"discover\": true\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 7,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_official_company_registries",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~official-company-registries/run-sync-get-dataset-items",
+      "name": "official-company-registries: Run Official Company Registries: France SIRENE + GLEIF LEI",
+      "description": "Runs the paid Apify Actor xsi/official-company-registries (https://apify.com/xsi/official-company-registries) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"queries\": [\n    \"130025265\"\n  ]\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 8,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_agent_readiness_audit",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~agent-readiness-audit/run-sync-get-dataset-items",
+      "name": "agent-readiness-audit: Run AI Agent & AI Search Readiness Audit: llms.txt, Schema",
+      "description": "Runs the paid Apify Actor xsi/agent-readiness-audit (https://apify.com/xsi/agent-readiness-audit) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"urls\": [\n    \"llmstxt.org\"\n  ]\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 9,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_web_bot_auth_identity_monitor",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~web-bot-auth-identity-monitor/run-sync-get-dataset-items",
+      "name": "web-bot-auth-identity-monitor: Run Web Bot Auth Monitor: JWKS, Agent Card, Key Health",
+      "description": "Runs the paid Apify Actor xsi/web-bot-auth-identity-monitor (https://apify.com/xsi/web-bot-auth-identity-monitor) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"domains\": [\n    \"cloudflare.com\"\n  ]\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 10,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_mcp_remote_conformance_interop_qa",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~mcp-remote-conformance-interop-qa/run-sync-get-dataset-items",
+      "name": "mcp-remote-conformance-interop-qa: Run MCP Conformance & Interop QA: Auth, Staging vs Prod",
+      "description": "Runs the paid Apify Actor xsi/mcp-remote-conformance-interop-qa (https://apify.com/xsi/mcp-remote-conformance-interop-qa) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"urls\": [\n    \"https://mcp.deepwiki.com/mcp\"\n  ]\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 11,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_erc8004_agent_registration_validator",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~erc8004-agent-registration-validator/run-sync-get-dataset-items",
+      "name": "erc8004-agent-registration-validator: Run ERC-8004 Agent Registration Validator",
+      "description": "Runs the paid Apify Actor xsi/erc8004-agent-registration-validator (https://apify.com/xsi/erc8004-agent-registration-validator) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"domains\": [\n    \"onchainagentintel.io\"\n  ]\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 12,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_agents_md_validator",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~agents-md-validator/run-sync-get-dataset-items",
+      "name": "agents-md-validator: Run AGENTS.md Validator: Coding-Agent Instructions QA",
+      "description": "Runs the paid Apify Actor xsi/agents-md-validator (https://apify.com/xsi/agents-md-validator) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"urls\": [\n    \"https://raw.githubusercontent.com/vercel/next.js/canary/AGENTS.md\"\n  ]\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 13,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_agent_skills_discovery",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~agent-skills-discovery/run-sync-get-dataset-items",
+      "name": "agent-skills-discovery: Run Agent Skills Discovery: SKILL.md Index Finder",
+      "description": "Runs the paid Apify Actor xsi/agent-skills-discovery (https://apify.com/xsi/agent-skills-discovery) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"domains\": [\n    \"modelcontextprotocol.io\"\n  ]\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 14,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_mcp_server_card_validator",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~mcp-server-card-validator/run-sync-get-dataset-items",
+      "name": "mcp-server-card-validator: Run MCP Server Card Validator: .well-known/mcp.json QA",
+      "description": "Runs the paid Apify Actor xsi/mcp-server-card-validator (https://apify.com/xsi/mcp-server-card-validator) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"domains\": [\n    \"supabase.com\"\n  ]\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 15,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_oauth_protected_resource_validator",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~oauth-protected-resource-validator/run-sync-get-dataset-items",
+      "name": "oauth-protected-resource-validator: Run OAuth Protected Resource Validator for MCP (RFC 9728)",
+      "description": "Runs the paid Apify Actor xsi/oauth-protected-resource-validator (https://apify.com/xsi/oauth-protected-resource-validator) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"domains\": [\n    \"api.supabase.com\"\n  ]\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 16,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_c2pa_ai_disclosure_validator",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~c2pa-ai-disclosure-validator/run-sync-get-dataset-items",
+      "name": "c2pa-ai-disclosure-validator: Run C2PA & AI Disclosure Validator: Credentials, IPTC, Diff",
+      "description": "Runs the paid Apify Actor xsi/c2pa-ai-disclosure-validator (https://apify.com/xsi/c2pa-ai-disclosure-validator) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"urls\": [\n    \"https://example.com\"\n  ]\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 17,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_x402_payment_requirements_verifier",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~x402-payment-requirements-verifier/run-sync-get-dataset-items",
+      "name": "x402-payment-requirements-verifier: Run x402 Payment Verifier: 402, Bazaar, Expected vs Observed",
+      "description": "Runs the paid Apify Actor xsi/x402-payment-requirements-verifier (https://apify.com/xsi/x402-payment-requirements-verifier) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"urls\": [\n    \"https://api.xsi-ai.com/v1/domain-rdap\"\n  ],\n  \"method\": \"GET\"\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 18,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_agent_tool_schema_linter",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~agent-tool-schema-linter/run-sync-get-dataset-items",
+      "name": "agent-tool-schema-linter: Run Agent Tool Schema Linter: Strict, MCP, Anthropic, Gemini",
+      "description": "Runs the paid Apify Actor xsi/agent-tool-schema-linter (https://apify.com/xsi/agent-tool-schema-linter) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"tools\": [\n    {\n      \"name\": \"search_docs\",\n      \"description\": \"Search public documentation by query.\",\n      \"inputSchema\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"query\": {\n            \"type\": \"string\",\n            \"description\": \"Search query\"\n          }\n        },\n        \"required\": [\n          \"query\"\n        ],\n        \"additionalProperties\": false\n      }\n    }\n  ]\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 19,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_mcp_tool_change_monitor",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~mcp-tool-change-monitor/run-sync-get-dataset-items",
+      "name": "mcp-tool-change-monitor: Run MCP Tool Change & Agent Skills Security Monitor",
+      "description": "Runs the paid Apify Actor xsi/mcp-tool-change-monitor (https://apify.com/xsi/mcp-tool-change-monitor) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"mode\": \"skills\",\n  \"skillUrls\": [\n    \"https://github.com/anthropics/skills/tree/main/skills/pdf\"\n  ]\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 20,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_openapi_spec_finder_diff",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~openapi-spec-finder-diff/run-sync-get-dataset-items",
+      "name": "openapi-spec-finder-diff: Run OpenAPI Spec Finder & Breaking-Change Diff + Agent Tools",
+      "description": "Runs the paid Apify Actor xsi/openapi-spec-finder-diff (https://apify.com/xsi/openapi-spec-finder-diff) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"mode\": \"compare\",\n  \"baseSpec\": \"https://raw.githubusercontent.com/swagger-api/swagger-petstore/swagger-petstore-v3-1.0.3/src/main/resources/openapi.yaml\",\n  \"headSpec\": \"https://raw.githubusercontent.com/swagger-api/swagger-petstore/swagger-petstore-v3-1.0.29/src/main/resources/openapi.yaml\",\n  \"strict\": true\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 21,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_xsi_federal_register_ecfr_for_agents",
+      "_type": "request",
+      "parentId": "wrk_xsiaipaidapifyinsomnia",
+      "modified": 0,
+      "created": 0,
+      "url": "https://api.apify.com/v2/acts/xsi~federal-register-ecfr-for-agents/run-sync-get-dataset-items",
+      "name": "federal-register-ecfr-for-agents: Run Federal Register and eCFR for AI Agents",
+      "description": "Runs the paid Apify Actor xsi/federal-register-ecfr-for-agents (https://apify.com/xsi/federal-register-ecfr-for-agents) and returns its dataset items. The body is the Actor public example input. Replace APIFY_TOKEN (YOUR_APIFY_TOKEN) in the base environment with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of this run. Public site: https://xsi-ai.com",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"action\": \"search_federal_register\",\n  \"query\": \"truth in lending\",\n  \"documentTypes\": [\n    \"RULE\"\n  ],\n  \"publicationDateGte\": \"2026-01-01\",\n  \"maxRecords\": 1,\n  \"includeMarkdown\": true,\n  \"includeFullText\": false\n}"
+      },
+      "parameters": [
+        {
+          "name": "maxTotalChargeUsd",
+          "value": "1",
+          "description": "Maximum USD this run may charge on your Apify account."
+        },
+        {
+          "name": "timeout",
+          "value": "300",
+          "description": "Maximum seconds to wait for the run."
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.APIFY_TOKEN }}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 22,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    }
+  ]
+}

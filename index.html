@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XSI-Ai paid Apify Insomnia collection: run the 22 paid XSI-Ai Apify Actors from Insomnia</title>
+<meta name="description" content="Importable Insomnia collection for the 22 public paid XSI-Ai Apify Actors. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. Public site: https://xsi-ai.com">
+<link rel="canonical" href="https://xsi-hq.github.io/paid-apify-insomnia/">
+</head>
+<body>
+<main>
+<h1>XSI-Ai paid Apify Insomnia collection</h1>
+<p>One Insomnia collection (export format 4) with 22 requests, one per public paid XSI-Ai Apify Actor. Each request is prefilled with the Actor public example input.</p>
+<p><strong>The buyer uses their own Apify token and pays on Apify.</strong> No Base USDC wallet is required.</p>
+<p>Public site: <a href="https://xsi-ai.com">https://xsi-ai.com</a></p>
+<h2>The collection</h2>
+<p><a href="xsi-ai-paid-apify.insomnia.json">https://xsi-hq.github.io/paid-apify-insomnia/xsi-ai-paid-apify.insomnia.json</a></p>
+<h2>Import into Insomnia</h2>
+<ol>
+<li>In Insomnia, open <strong>Import</strong>, choose <strong>URL</strong>, and paste <code>https://xsi-hq.github.io/paid-apify-insomnia/xsi-ai-paid-apify.insomnia.json</code>. You can also download the file and import it from File.</li>
+<li>Open the base environment and replace <code>YOUR_APIFY_TOKEN</code> in <code>APIFY_TOKEN</code> with your own Apify API token. The token is sent as <code>Authorization: Bearer</code>.</li>
+<li>Pick an Actor request, keep or edit the example body, and send it. The call is <code>POST https://api.apify.com/v2/acts/xsi~&lt;slug&gt;/run-sync-get-dataset-items?maxTotalChargeUsd=1&amp;timeout=300</code> and returns the dataset items.</li>
+<li>Apify charges the run to the account that owns the token. <code>maxTotalChargeUsd=1</code> caps the charge of one run.</li>
+</ol>
+<p>Insomnia imports Insomnia JSON (v4) and OpenAPI 3.0/3.1 from a URL. The same Actors are also described as OpenAPI: <a href="https://xsi-hq.github.io/paid-apify-openapi/openapi.json">https://xsi-hq.github.io/paid-apify-openapi/openapi.json</a>.</p>
+<h2>The 22 Actors</h2>
+<ul>
+<li><a href="https://apify.com/xsi/pdf-to-markdown"><code>pdf-to-markdown</code></a>: Run PDF to Markdown for AI &amp; RAG: Tables, OCR, Chunks</li>
+<li><a href="https://apify.com/xsi/sitemap-url-extractor"><code>sitemap-url-extractor</code></a>: Run Sitemap URL Extractor: All URLs, Lastmod &amp; Status</li>
+<li><a href="https://apify.com/xsi/ats-jobs-api"><code>ats-jobs-api</code></a>: Run Career Site Jobs API: Company Job Postings Feed</li>
+<li><a href="https://apify.com/xsi/tech-stack-detector"><code>tech-stack-detector</code></a>: Run Tech Stack Detector: BuiltWith &amp; Wappalyzer Alternative</li>
+<li><a href="https://apify.com/xsi/domain-rdap-checker"><code>domain-rdap-checker</code></a>: Run Domain Availability Checker: RDAP Lookup &amp; Expiry</li>
+<li><a href="https://apify.com/xsi/website-brand-kit"><code>website-brand-kit</code></a>: Run Website Brand Kit: Logo, Colors, Fonts &amp; Socials</li>
+<li><a href="https://apify.com/xsi/saas-pricing-page-extractor"><code>saas-pricing-page-extractor</code></a>: Run SaaS Pricing Page Extractor: Plans, Prices &amp; Limits to JSON</li>
+<li><a href="https://apify.com/xsi/official-company-registries"><code>official-company-registries</code></a>: Run Official Company Registries: France SIRENE + GLEIF LEI</li>
+<li><a href="https://apify.com/xsi/agent-readiness-audit"><code>agent-readiness-audit</code></a>: Run AI Agent &amp; AI Search Readiness Audit: llms.txt, Schema</li>
+<li><a href="https://apify.com/xsi/web-bot-auth-identity-monitor"><code>web-bot-auth-identity-monitor</code></a>: Run Web Bot Auth Monitor: JWKS, Agent Card, Key Health</li>
+<li><a href="https://apify.com/xsi/mcp-remote-conformance-interop-qa"><code>mcp-remote-conformance-interop-qa</code></a>: Run MCP Conformance &amp; Interop QA: Auth, Staging vs Prod</li>
+<li><a href="https://apify.com/xsi/erc8004-agent-registration-validator"><code>erc8004-agent-registration-validator</code></a>: Run ERC-8004 Agent Registration Validator</li>
+<li><a href="https://apify.com/xsi/agents-md-validator"><code>agents-md-validator</code></a>: Run AGENTS.md Validator: Coding-Agent Instructions QA</li>
+<li><a href="https://apify.com/xsi/agent-skills-discovery"><code>agent-skills-discovery</code></a>: Run Agent Skills Discovery: SKILL.md Index Finder</li>
+<li><a href="https://apify.com/xsi/mcp-server-card-validator"><code>mcp-server-card-validator</code></a>: Run MCP Server Card Validator: .well-known/mcp.json QA</li>
+<li><a href="https://apify.com/xsi/oauth-protected-resource-validator"><code>oauth-protected-resource-validator</code></a>: Run OAuth Protected Resource Validator for MCP (RFC 9728)</li>
+<li><a href="https://apify.com/xsi/c2pa-ai-disclosure-validator"><code>c2pa-ai-disclosure-validator</code></a>: Run C2PA &amp; AI Disclosure Validator: Credentials, IPTC, Diff</li>
+<li><a href="https://apify.com/xsi/x402-payment-requirements-verifier"><code>x402-payment-requirements-verifier</code></a>: Run x402 Payment Verifier: 402, Bazaar, Expected vs Observed</li>
+<li><a href="https://apify.com/xsi/agent-tool-schema-linter"><code>agent-tool-schema-linter</code></a>: Run Agent Tool Schema Linter: Strict, MCP, Anthropic, Gemini</li>
+<li><a href="https://apify.com/xsi/mcp-tool-change-monitor"><code>mcp-tool-change-monitor</code></a>: Run MCP Tool Change &amp; Agent Skills Security Monitor</li>
+<li><a href="https://apify.com/xsi/openapi-spec-finder-diff"><code>openapi-spec-finder-diff</code></a>: Run OpenAPI Spec Finder &amp; Breaking-Change Diff + Agent Tools</li>
+<li><a href="https://apify.com/xsi/federal-register-ecfr-for-agents"><code>federal-register-ecfr-for-agents</code></a>: Run Federal Register and eCFR for AI Agents</li>
+</ul>
+<h2>More</h2>
+<ul>
+<li>Catalog: <a href="https://xsi-hq.github.io/paid-apify-catalog/">https://xsi-hq.github.io/paid-apify-catalog/</a></li>
+<li>Source: <a href="https://github.com/xsi-hq/paid-apify-insomnia">https://github.com/xsi-hq/paid-apify-insomnia</a></li>
+<li>Apify profile: <a href="https://apify.com/xsi">https://apify.com/xsi</a></li>
+</ul>
+</main>
+</body>
+</html>

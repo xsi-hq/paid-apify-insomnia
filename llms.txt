@@ -1,0 +1,36 @@
+# XSI-Ai paid Apify Insomnia collection
+
+> Importable Insomnia collection for the 22 public paid XSI-Ai Apify Actors. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required.
+
+Public site: https://xsi-ai.com
+
+- Collection: https://xsi-hq.github.io/paid-apify-insomnia/xsi-ai-paid-apify.insomnia.json
+- Page: https://xsi-hq.github.io/paid-apify-insomnia/
+- Source: https://github.com/xsi-hq/paid-apify-insomnia
+- OpenAPI: https://xsi-hq.github.io/paid-apify-openapi/openapi.json
+- Catalog: https://xsi-hq.github.io/paid-apify-catalog/
+
+## Actors
+
+- pdf-to-markdown: https://apify.com/xsi/pdf-to-markdown
+- sitemap-url-extractor: https://apify.com/xsi/sitemap-url-extractor
+- ats-jobs-api: https://apify.com/xsi/ats-jobs-api
+- tech-stack-detector: https://apify.com/xsi/tech-stack-detector
+- domain-rdap-checker: https://apify.com/xsi/domain-rdap-checker
+- website-brand-kit: https://apify.com/xsi/website-brand-kit
+- saas-pricing-page-extractor: https://apify.com/xsi/saas-pricing-page-extractor
+- official-company-registries: https://apify.com/xsi/official-company-registries
+- agent-readiness-audit: https://apify.com/xsi/agent-readiness-audit
+- web-bot-auth-identity-monitor: https://apify.com/xsi/web-bot-auth-identity-monitor
+- mcp-remote-conformance-interop-qa: https://apify.com/xsi/mcp-remote-conformance-interop-qa
+- erc8004-agent-registration-validator: https://apify.com/xsi/erc8004-agent-registration-validator
+- agents-md-validator: https://apify.com/xsi/agents-md-validator
+- agent-skills-discovery: https://apify.com/xsi/agent-skills-discovery
+- mcp-server-card-validator: https://apify.com/xsi/mcp-server-card-validator
+- oauth-protected-resource-validator: https://apify.com/xsi/oauth-protected-resource-validator
+- c2pa-ai-disclosure-validator: https://apify.com/xsi/c2pa-ai-disclosure-validator
+- x402-payment-requirements-verifier: https://apify.com/xsi/x402-payment-requirements-verifier
+- agent-tool-schema-linter: https://apify.com/xsi/agent-tool-schema-linter
+- mcp-tool-change-monitor: https://apify.com/xsi/mcp-tool-change-monitor
+- openapi-spec-finder-diff: https://apify.com/xsi/openapi-spec-finder-diff
+- federal-register-ecfr-for-agents: https://apify.com/xsi/federal-register-ecfr-for-agents

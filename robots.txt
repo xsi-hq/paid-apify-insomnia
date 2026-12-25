@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xsi-hq.github.io/paid-apify-insomnia/sitemap.xml
